@@ -1,0 +1,12 @@
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --ink: #111827; --muted: #4b5563; --line: #cbd5e1;
+  --brand: #0b5cad; --red: #d92020; --orange: #e8710a; --green: #15803d; --grey: #6b7280;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+  font-size: 18px; line-height: 1.4; color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button { font: inherit; cursor: pointer; }
+h1, h2 { margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
