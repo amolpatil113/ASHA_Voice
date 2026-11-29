@@ -12,6 +12,7 @@ import { dueDateFor, followUpsFor, listRecords, saveRecord, seedDemoIfNeeded, si
 import { listen, recognitionSupported, stopListening } from './speech/recognition'
 import { speak, stopSpeaking } from './speech/tts'
 import { Example, FieldRow, MicButton, RecordList, Said, Steps, TapOptions, TranslationCard } from './ui/components'
+import { downloadRecordsExcel } from './export/excel'
 
 type Phase = 'idle' | 'asking' | 'confirmBP' | 'confirm' | 'correct' | 'pickName' | 'saved'
 interface Session {
@@ -387,6 +388,7 @@ export default function App() {
             <label className="switch"><input type="checkbox" checked={offlineToggle} onChange={toggleOffline} /> Offline mode (demo toggle)</label>
             <label className="switch"><input type="checkbox" checked={demo} onChange={toggleDemo} /> Demo mode (preset utterances)</label>
             <button className="chip" onClick={() => { localStorage.removeItem('asha.lang'); setLangState(null) }}>Change language / भाषा बदलें</button>
+            <button className="chip" onClick={() => downloadRecordsExcel(records)}>Download Excel (.xlsx)</button>
             <p className="hint">Sync is simulated. There is no backend. Voice recognition usually needs internet in the browser.</p>
           </details>
         </>
