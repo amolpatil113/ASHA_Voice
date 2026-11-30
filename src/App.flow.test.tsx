@@ -12,6 +12,7 @@ const btn = (name: string | RegExp) => screen.getByRole('button', { name })
 
 async function boot(opts: { offline?: boolean; lang?: 'hi' | 'mr' } = {}) {
   localStorage.setItem('asha.lang', opts.lang ?? 'hi')
+  localStorage.setItem('asha.tutorial', '1')
   localStorage.setItem('asha.demo', '1')
   if (opts.offline) localStorage.setItem('asha.offline', '1')
   render(<App />)

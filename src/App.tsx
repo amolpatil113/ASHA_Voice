@@ -12,6 +12,7 @@ import { dueDateFor, followUpsFor, listRecords, saveRecord, seedDemoIfNeeded, si
 import { listen, recognitionSupported, stopListening } from './speech/recognition'
 import { speak, stopSpeaking } from './speech/tts'
 import { Example, FieldRow, MicButton, RecordList, Said, Steps, TapOptions, TranslationCard } from './ui/components'
+import { Tutorial } from './ui/Tutorial'
 import { downloadRecordsExcel } from './export/excel'
 
 type Phase = 'idle' | 'asking' | 'confirmBP' | 'confirm' | 'correct' | 'pickName' | 'saved'
@@ -42,6 +43,7 @@ const dateKey = (c: Category) => (c === 'immunisation' ? 'nextDose' : 'nextVisit
 
 export default function App() {
   const [lang, setLangState] = useState<Lang | null>(() => (localStorage.getItem('asha.lang') as Lang | null))
+  const [tutorialOpen, setTutorialOpen] = useState(false)
   const [s, setS] = useState<Session>(blank)
   const [records, setRecords] = useState<RecordItem[]>([])
   const [said, setSaid] = useState<Phrase | null>(null)
@@ -268,6 +270,7 @@ export default function App() {
 
   const chooseLang = (l: Lang) => {
     localStorage.setItem('asha.lang', l); langRef.current = l; setLangState(l)
+    if (localStorage.getItem('asha.tutorial') !== '1') setTutorialOpen(true)
   }
 
   const onLangMic = async () => {
@@ -385,6 +388,7 @@ export default function App() {
 
           <details className="settings">
             <summary>{UI.settings[lang]} · Settings</summary>
+            <button className="chip" aria-label="How to use / कैसे इस्तेमाल करें / कसे वापरावे" onClick={() => setTutorialOpen(true)}>How to use / कैसे इस्तेमाल करें / कसे वापरावे</button>
             <label className="switch"><input type="checkbox" checked={offlineToggle} onChange={toggleOffline} /> Offline mode (demo toggle)</label>
             <label className="switch"><input type="checkbox" checked={demo} onChange={toggleDemo} /> Demo mode (preset utterances)</label>
             <button className="chip" onClick={() => { localStorage.removeItem('asha.lang'); setLangState(null) }}>Change language / भाषा बदलें</button>
@@ -461,6 +465,7 @@ export default function App() {
           <div className="tap">{DEMO_REPLIES.map(r => <button key={r} className="chip" onClick={() => sendDemo(r, 0.95)}>"{r}"</button>)}</div>
         </section>
       )}
+      {tutorialOpen && <Tutorial lang={lang} onClose={() => { localStorage.setItem('asha.tutorial', '1'); setTutorialOpen(false) }} />}
     </main>
   )
 }
